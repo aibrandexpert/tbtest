@@ -409,6 +409,29 @@ setInterval(pruefe, 300000);
 })();
 </script><script>
 (function () {
+  var K = window.KONFIG || {}, url = K.takeover_messung || '', feld = K.takeover_messfeld || '';
+  if (!url || !feld) return;
+  var geladen = Date.now();
+  function melden() {
+    var vids = [].filter.call(document.querySelectorAll('video'), function (v) { return !v.paused && !v.ended; }).length;
+    var text = ['b=3', 'r=puls', 'start=' + Math.round(Date.now() / 1000),
+      'up=' + Math.round((Date.now() - geladen) / 60000), 'ans=' + (window.ZEIT || ''), 'vid=' + vids,
+      'sicht=' + (document.visibilityState || ''), 'h=' + location.host, 'ver=puls1'].join(';');
+    var daten = feld + '=' + encodeURIComponent(text);
+    try {
+      if (navigator.sendBeacon && navigator.sendBeacon(url, new Blob([daten], { type: 'application/x-www-form-urlencoded' }))) return;
+    } catch (e) {}
+    try {
+      var x = new XMLHttpRequest();
+      x.open('POST', url, true);
+      x.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+      x.send(daten);
+    } catch (e) {}
+  }
+  setTimeout(function () { melden(); setInterval(melden, 300000); }, 60000);
+})();
+</script><script>
+(function () {
   var box = document.querySelector('.angebot');
   if (!box) return;
   var K = window.KONFIG || {}, A = K.angebot || {}, nr = box.getAttribute('data-nr');
