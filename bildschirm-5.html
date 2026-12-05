@@ -721,4 +721,132 @@ setInterval(pruefe, 300000);
   }
   naechster();
 })();
+</script><script>
+(function () {
+  var K = window.KONFIG || {}, url = K.takeover_messung || '', feld = K.takeover_messfeld || '';
+  if (!url || !feld) return;
+  var NR = '5', SCHLUESSEL = 'tb_flug_' + NR;
+  var tt = /[?&]flugtakt=(\d+)/.exec(location.search), TAKT = tt ? 1000 * tt[1] : 30000;
+  var ls = null, vorher = null;
+  try { ls = window.localStorage; ls.setItem('tb_flug_test', '1'); ls.removeItem('tb_flug_test'); } catch (e) { ls = null; }
+  try { vorher = ls ? JSON.parse(ls.getItem(SCHLUESSEL) || 'null') : null; } catch (e) { vorher = null; }
+  // Stand dieser Seite (Zeiten in ms nach der Server-Uhr): l geladen, t letzter Eintrag, ok letzte gute Prüfung,
+  // w Netz weg seit (0 = da), wn/wo/wg Prüfungen ohne Netz / davon offline / davon Google da,
+  // kurz einzelne Fehlschläge, d verdeckt seit, e ordentlich beendet um, q Zeilen, die noch raus müssen.
+  var z = { l: Date.now(), t: 0, ok: 0, w: 0, wn: 0, wo: 0, wg: 0, kurz: 0, d: 0, e: 0, q: (vorher && vorher.q) || [] };
+  var versatz = 0, versatzDa = false, letzter = 0;
+  function jetzt() { return Date.now() + versatz; }
+  function sek(ms) { return ms ? Math.round(ms / 1000) : ''; }
+  function sicht() { return document.visibilityState || ''; }
+  function speichern() { try { if (ls) ls.setItem(SCHLUESSEL, JSON.stringify(z)); } catch (e) {} }
+  function zeile(teile) {
+    z.q.push(['b=' + NR, 'r=flug'].concat(teile, ['h=' + location.host, 'ver=flug1']).join(';'));
+    if (z.q.length > 50) z.q.splice(0, z.q.length - 50);
+    speichern();
+  }
+  function senden() {
+    while (z.q.length) {
+      var daten = feld + '=' + encodeURIComponent(z.q[0]), weg = false;
+      try { weg = !!(navigator.sendBeacon && navigator.sendBeacon(url, new Blob([daten], { type: 'application/x-www-form-urlencoded' }))); } catch (e) {}
+      if (!weg) {
+        try {
+          var x = new XMLHttpRequest();
+          x.open('POST', url, true);
+          x.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+          x.send(daten);
+          weg = true;
+        } catch (e) {}
+      }
+      if (!weg) break;
+      z.q.shift();
+    }
+    speichern();
+  }
+  function pruefen(fertig) {
+    var x = new XMLHttpRequest(), t0 = Date.now(), da = false;
+    function ende(gut) {
+      if (da) return;
+      da = true;
+      if (gut) {
+        var s = Date.parse(x.getResponseHeader('Date') || '');
+        if (!isNaN(s)) {
+          var neu = s + 500 - (t0 + Date.now()) / 2;
+          if (!versatzDa || Math.abs(neu - versatz) > 2000) versatz = neu;
+          versatzDa = true;
+        }
+      }
+      fertig(gut);
+    }
+    x.onload = function () { ende(x.status > 0); };
+    x.onerror = x.ontimeout = x.onabort = function () { ende(false); };
+    try { x.open('HEAD', 'stand.txt?f=' + t0, true); x.timeout = 8000; x.send(); } catch (e) { ende(false); }
+    setTimeout(function () { ende(false); }, 9000);
+  }
+  function google(fertig) {
+    var da = false;
+    function ende(gut) { if (!da) { da = true; fertig(gut); } }
+    setTimeout(function () { ende(false); }, 8000);
+    if (!window.fetch) { ende(false); return; }
+    try {
+      fetch('https://www.google.com/generate_204?f=' + Date.now(), { mode: 'no-cors', cache: 'no-store' })
+        .then(function () { ende(true); }, function () { ende(false); });
+    } catch (e) { ende(false); }
+  }
+  function takt() {
+    var t = Date.now();
+    if (letzter && t - letzter > 4 * TAKT) {
+      zeile(['art=pause', 'von=' + sek(letzter + versatz), 'bis=' + sek(t + versatz),
+        'dauer=' + Math.round((t - letzter) / 1000), 'sicht=' + sicht()]);
+    }
+    letzter = t;
+    z.t = jetzt();
+    z.e = 0;
+    speichern();
+    if (document.querySelector('.takeover.warm, .takeover.an')) return;
+    pruefen(function (gut) {
+      if (gut) {
+        if (z.w && z.wn >= 2) {
+          var von = z.ok || z.w;
+          zeile(['art=netz', 'von=' + sek(von), 'bis=' + sek(jetzt()), 'dauer=' + Math.round((jetzt() - von) / 1000),
+            'n=' + z.wn, 'off=' + z.wo, 'g=' + z.wg, 'sicht=' + sicht()]);
+        } else if (z.w) {
+          z.kurz++;
+        }
+        z.w = 0; z.wn = 0; z.wo = 0; z.wg = 0;
+        z.ok = jetzt();
+        senden();
+      } else {
+        if (!z.w) z.w = jetzt();
+        z.wn++;
+        if (navigator.onLine === false) z.wo++;
+        speichern();
+        google(function (g) { if (g) { z.wg++; speichern(); } });
+      }
+    });
+  }
+  // Start melden (mit dem Stand der vorigen Seite). Der Versatz ist hier noch unbekannt, meist unter 2 s.
+  var start = ['art=start', 'geladen=' + sek(z.l), 'ls=' + (ls ? 1 : 0)];
+  if (vorher && vorher.t) {
+    start.push('vorher=' + sek(vorher.t), 'luecke=' + Math.round((z.l - vorher.t) / 1000), 'sauber=' + (vorher.e ? 1 : 0),
+      'netz=' + (vorher.w ? 'weg' : 'ok'), 'wseit=' + sek(vorher.w ? (vorher.ok || vorher.w) : 0), 'dseit=' + sek(vorher.d),
+      'lief=' + (vorher.l ? Math.round((vorher.t - vorher.l) / 60000) : ''), 'kurz=' + (vorher.kurz || 0));
+  } else {
+    start.push('vorher=');
+  }
+  start.push('sicht=' + sicht());
+  zeile(start);
+  document.addEventListener('visibilitychange', function () {
+    if (sicht() === 'hidden') {
+      if (!z.d) z.d = jetzt();
+    } else if (z.d) {
+      if (jetzt() - z.d > 2 * TAKT) zeile(['art=verdeckt', 'von=' + sek(z.d), 'bis=' + sek(jetzt()), 'dauer=' + Math.round((jetzt() - z.d) / 1000)]);
+      z.d = 0;
+    }
+    speichern();
+  });
+  window.addEventListener('pagehide', function () { z.e = jetzt(); z.t = jetzt(); speichern(); });
+  if (sicht() === 'hidden') z.d = jetzt();
+  speichern();
+  setTimeout(function () { takt(); setInterval(takt, TAKT); }, Math.min(20000, TAKT));
+})();
 </script></body></html>
