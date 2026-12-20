@@ -165,10 +165,17 @@ html.render .titel.frei{margin:0;padding:24px 60px 0;background:var(--bg)}
       liste.appendChild(p);
     }
   }
-  var v = box.querySelector('video');
-  v.setAttribute('src', A.video || box.getAttribute('data-video'));
+  var v = box.querySelector('video'), url = A.video || box.getAttribute('data-video');
   box.className = 'angebot an';
-  var p2 = v.play(); if (p2 && p2['catch']) p2['catch'](function () {});
+  // Wie auf 1 und 2: das Video erst ganz in den Speicher holen (am 20.12. blieb es aus dem Netz am Gerät schwarz).
+  function quelle(src) { v.setAttribute('src', src); try { v.load(); } catch (e) {} var p2 = v.play(); if (p2 && p2['catch']) p2['catch'](function () {}); }
+  function holen() {
+    if (!window.fetch || !window.URL || !URL.createObjectURL) { quelle(url); return; }
+    fetch(url).then(function (a) { if (!a.ok) throw new Error('HTTP ' + a.status); return a.blob(); })
+      .then(function (b) { quelle(URL.createObjectURL(b)); })
+      ['catch'](function () { quelle(url); setTimeout(holen, 60000); });
+  }
+  holen();
   // Hängt das Video (kein Fortschritt seit 20 s), neu laden.
   var letzte = -1, still = 0;
   setInterval(function () {
