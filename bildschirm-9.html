@@ -1,0 +1,340 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=1080"><title>Bildschirm 9</title>
+<link rel="stylesheet" href="schrift.css"><style>
+:root{--grill:#1E1E1D;--brioche:#EAC890;--pruefen:#FF5A1F;--s:1}
+body.dunkel{--bg:var(--grill);--ink:var(--brioche);--muted:rgba(234,200,144,.70);--herb:#8CC497}
+body.hell{--bg:var(--brioche);--ink:var(--grill);--muted:rgba(30,30,29,.72);--herb:#245C31}
+html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:var(--ink)}
+*{box-sizing:border-box}
+.screen{width:1080px;height:1920px;display:flex;flex-direction:column;overflow:hidden}
+.video{position:relative;height:680px;flex:0 0 auto;background:#141413;overflow:hidden}
+.platzhalter{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding-bottom:150px;background:repeating-linear-gradient(135deg,rgba(234,200,144,.07) 0 18px,transparent 18px 36px)}
+.platzhalter>*+*{margin-top:22px}
+.play{width:0;height:0;margin-left:12px;border-left:64px solid rgba(234,200,144,.6);
+  border-top:38px solid transparent;border-bottom:38px solid transparent}
+.platzhalter .label{font:600 30px/1.3 'Barlow',sans-serif;color:rgba(234,200,144,.68);text-align:center}
+.video::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(20,20,19,.6) 0,rgba(20,20,19,0) 24%,rgba(20,20,19,0) 48%,rgba(20,20,19,.9) 100%)}
+.video-oben{position:absolute;z-index:2;top:52px;left:60px;right:60px;display:flex;align-items:center;justify-content:space-between}
+.video-oben img{height:76px;width:auto;display:block}
+[hidden]{display:none!important}
+.takeover{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:100;background:#000;
+  opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s linear .4s}
+.takeover.an{opacity:1;visibility:visible;transition:opacity .4s}
+.takeover.warm{opacity:.01;visibility:visible;transition:none}
+.takeover video{display:block;width:1080px;height:1920px;object-fit:cover}
+html.render .takeover{display:none}
+.angebot{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:90;overflow:hidden;background:#141413;
+  color:var(--brioche);opacity:0;visibility:hidden;transition:opacity .8s,visibility 0s linear .8s}
+.angebot.an{opacity:1;visibility:visible;transition:opacity .8s}
+.a-video,.a-video video{position:absolute;left:0;top:0;width:1080px;height:1920px;display:block}
+.a-video video{object-fit:cover}
+.a-oben{position:absolute;left:0;top:0;width:1080px;height:520px;background:linear-gradient(rgba(20,20,19,.9),rgba(20,20,19,0))}
+.a-unten{position:absolute;left:0;bottom:0;width:1080px;height:820px;
+  background:linear-gradient(rgba(20,20,19,0),rgba(20,20,19,.92) 40%)}
+.a-rahmen{position:absolute;left:26px;top:26px;right:26px;bottom:26px;border:3px solid rgba(234,200,144,.7);border-radius:30px}
+.a-kopf{position:absolute;left:0;top:92px;width:1080px;display:flex;flex-direction:column;align-items:center}
+.a-kopf img{height:84px;width:auto;display:block;margin:0 0 22px}
+.a-titel{margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:118px;line-height:.95;
+  text-transform:uppercase;white-space:nowrap;letter-spacing:.02em}
+.a-text{position:absolute;left:0;bottom:118px;width:1080px;display:flex;flex-direction:column;align-items:center;
+  text-align:center;padding:0 60px}
+.a-gericht{margin:0 0 18px;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:128px;line-height:.95;
+  text-transform:uppercase;white-space:nowrap}
+.a-dazu{margin:0;font:600 58px/1.3 'Barlow',sans-serif;color:#F3E6CF}
+.a-preis{margin:38px 0 0;padding:18px 64px 14px;border-radius:26px;background:var(--brioche);color:var(--grill);
+  font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:160px;line-height:1;white-space:nowrap}
+html.render .angebot{display:none}
+html.ebene,html.ebene body{background:transparent!important}
+html.ebene .screen,html.ebene .a-video{visibility:hidden}
+html.ebene .angebot{background:transparent}
+.zu{background:var(--grill);color:var(--brioche);align-items:center;justify-content:center;text-align:center;padding:0 70px}
+.zu img{height:150px;width:auto;display:block;margin:0 0 110px}
+.zu .vor{font:600 66px/1.1 'Barlow',sans-serif;margin:0}
+.zu h1{font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:200px;line-height:.9;margin:14px 0 90px;white-space:nowrap}
+.zu .danke{font:700 64px/1.2 'Barlow',sans-serif;margin:0 0 26px}
+.zu .wieder{font:500 50px/1.3 'Barlow',sans-serif;color:rgba(234,200,144,.72);margin:0}
+html.render,html.render body,html.render .screen,html.render .video{background:transparent!important}
+html.render video{visibility:hidden}
+html.render .inhalt,html.render .kopf{background:var(--bg)}
+html.render .titel.frei{margin:0;padding:24px 60px 0;background:var(--bg)}
+.video-oben .rechts{display:flex;flex-direction:column;align-items:flex-end}
+.video-oben .rechts>*+*{margin-top:14px}
+.still{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.ki{font:600 20px/1 'Barlow',sans-serif;color:rgba(234,200,144,.9);background:rgba(20,20,19,.6);
+  padding:7px 12px 8px;border-radius:999px}
+.play-knopf{position:absolute;z-index:2;left:50%;top:38%;transform:translate(-50%,-50%);width:150px;height:150px;
+  border-radius:50%;background:rgba(20,20,19,.5);box-shadow:inset 0 0 0 4px rgba(234,200,144,.9)}
+.play-knopf::after{content:"";position:absolute;left:60px;top:45px;border-left:50px solid rgba(234,200,144,.95);
+  border-top:30px solid transparent;border-bottom:30px solid transparent}
+.video.unten .play-knopf{top:54%}
+.video.unten::after{background:linear-gradient(to bottom,var(--bg) 0,rgba(0,0,0,0) 16%)}
+.video.unten .ki{position:absolute;z-index:2;right:60px;bottom:30px}
+.kicker{font:600 34px/1 'Barlow',sans-serif;margin:0}
+.video-oben .kicker{color:var(--brioche)}
+.titel{margin:0;white-space:nowrap;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:208px;
+  line-height:.86;letter-spacing:-.01em}
+.video .titel{position:absolute;z-index:2;left:60px;right:60px;bottom:46px;color:var(--brioche)}
+.kopf{display:flex;align-items:center;justify-content:space-between;padding:52px 60px 0;flex:0 0 auto}
+.kopf img{height:76px;width:auto;display:block}
+.titel.frei{margin:24px 60px 0;color:var(--ink);flex:0 0 auto}
+.inhalt{flex:1 1 auto;min-height:0;overflow:hidden;display:flex;flex-direction:column;padding:46px 60px 48px}
+.gruppen{display:flex;flex-direction:column}
+.gruppen:not(.zwei)>*+*{margin-top:calc(34px*var(--s))}
+.gruppen.zwei{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:44px;align-items:start;--name:44px;--text:22px}
+.spalte{display:flex;flex-direction:column}
+.spalte>*+*{margin-top:calc(34px*var(--s))}
+.gkopf{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:calc(14px*var(--s))}
+.gtitel{font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:calc(42px*var(--s));line-height:1;margin:0;
+  background:var(--ink);color:var(--bg);padding:calc(7px*var(--s)) calc(18px*var(--s)) calc(9px*var(--s));border-radius:14px 14px 14px 4px}
+.spalten{display:flex;font:600 calc(24px*var(--s))/1 'Barlow',sans-serif;color:var(--muted)}
+.spalten span,.preis{width:calc(140px*var(--s));text-align:right}
+.eintraege{display:flex;flex-direction:column}
+.eintraege>*+*{margin-top:calc(18px*var(--s))}
+.raster2{--name:48px}
+.raster2 .eintraege{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:44px;row-gap:calc(16px*var(--s))}
+.raster2 .eintraege>*+*{margin-top:0}
+.raster2 .preis{width:auto}
+.raster2 .preis.breit{min-width:0}
+.zeile{display:flex;align-items:baseline;justify-content:space-between}
+.zeile>*+*{margin-left:16px}
+.name,.preise{font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:calc(var(--name,54px)*var(--s));line-height:1.02}
+.preise{display:flex;flex:0 0 auto}
+.preis{white-space:nowrap}
+.zwei .preis{width:auto}
+.preis.breit{width:auto;min-width:calc(140px*var(--s))}
+.preis.pruefen::before{content:"";display:inline-block;width:calc(14px*var(--s));height:calc(14px*var(--s));
+  border-radius:50%;background:var(--pruefen);margin-right:calc(8px*var(--s));vertical-align:.12em}
+.z{white-space:nowrap}
+.text{font:500 calc(var(--text,26px)*var(--s))/1.28 'Barlow',sans-serif;color:var(--muted);margin-top:calc(6px*var(--s))}
+.tag{display:inline-block;vertical-align:.08em;margin-right:10px;font:700 calc(19px*var(--s))/1 'Barlow',sans-serif;
+  padding:calc(5px*var(--s)) calc(10px*var(--s)) calc(6px*var(--s));border-radius:999px}
+.tag.vegan,.tag.veggie{background:var(--herb);color:var(--bg)}
+.tag.neu{box-shadow:inset 0 0 0 2px var(--ink);color:var(--ink)}
+.sorten{display:flex;flex-wrap:wrap;margin-top:calc(10px*var(--s))}
+.sorte{display:inline-block;margin:0 calc(12px*var(--s)) calc(10px*var(--s)) 0;
+  padding:calc(8px*var(--s)) calc(20px*var(--s)) calc(9px*var(--s));border-radius:999px;
+  font:700 calc(28px*var(--s))/1 'Barlow',sans-serif;background:var(--ink);color:var(--bg)}
+.sorte.s-himbeer{background:#D93A6E;color:#fff}
+.sorte.s-melone{background:#8DC63F;color:#1E1E1D}
+.sorte.s-pfirsich{background:#F4A261;color:#1E1E1D}
+.sorte.s-zitrone{background:#F7D33C;color:#1E1E1D}
+.hinweis{font:500 calc(24px*var(--s))/1.3 'Barlow',sans-serif;color:var(--muted);margin-top:calc(16px*var(--s))}
+.fuss{margin-top:auto;padding-top:calc(26px*var(--s));display:flex;flex-direction:column;
+  font:500 calc(21px*var(--s))/1.32 'Barlow',sans-serif;color:var(--muted)}
+.fuss>*+*{margin-top:6px}
+.fuss .reihe{display:flex;justify-content:space-between}
+.fuss .reihe>*+*{margin-left:24px}
+.punkt{display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--pruefen);margin-right:10px}
+</style><script src="konfig.js"></script></head>
+<body class="dunkel" style="background:#141413"><div class="angebot" data-nr="9" data-video="video/angebot-jayjay.mp4?v=9db8cc3b"><div class="a-video" style="background:url(video/angebot-jayjay.jpg) center/cover"><video muted playsinline autoplay loop preload="auto" poster="video/angebot-jayjay.jpg"></video></div><div class="a-oben"></div><div class="a-unten"></div><div class="a-rahmen"></div><div class="a-kopf"><img src="logo/tb_brioche.png" alt="Two Bro's"><h2 class="a-titel"></h2></div><div class="a-text"><h3 class="a-gericht"></h3><div class="a-dazu-liste"></div><p class="a-preis"></p></div></div><script>
+(function () {
+  var treffer = /[?&]drehen=([^&]*)/.exec(location.search), drehen = treffer ? decodeURIComponent(treffer[1]) : null;
+  function einpassen() {
+    var st = document.body.style, w = window.innerWidth, h = window.innerHeight;
+    if (!w || !h) return;
+    var quer = drehen === 'links' || drehen === 'rechts';
+    if (!quer && w === 1080 && h === 1920) { st.transform = ''; return; }
+    var s = quer ? Math.min(w / 1920, h / 1080) : Math.min(w / 1080, h / 1920), x, y, dreh = '';
+    if (!quer) { x = (w - 1080 * s) / 2; y = (h - 1920 * s) / 2; }
+    else if (drehen === 'links') { x = (w - 1920 * s) / 2; y = (h + 1080 * s) / 2; dreh = ' rotate(-90deg)'; }
+    else { x = (w + 1920 * s) / 2; y = (h - 1080 * s) / 2; dreh = ' rotate(90deg)'; }
+    st.transformOrigin = '0 0';
+    st.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + s + ')' + dreh;
+  }
+  einpassen();
+  window.addEventListener('resize', einpassen);
+  window.addEventListener('load', einpassen);
+  // Manche Web-Bausteine melden ihre Größe erst später und ohne resize-Ereignis.
+  setInterval(einpassen, 2000);
+})();
+</script><script>
+(function () {
+  var box = document.querySelector('.angebot'), A = (window.KONFIG || {}).angebot || {};
+  function text(sel, t) { var e = box.querySelector(sel); if (e && t) e.textContent = t; }
+  text('.a-titel', A.titel);
+  text('.a-gericht', A.gericht);
+  text('.a-preis', A.preis);
+  var liste = box.querySelector('.a-dazu-liste');
+  if (liste && A.dazu && A.dazu.length) {
+    liste.innerHTML = '';
+    for (var i = 0; i < A.dazu.length; i++) {
+      var p = document.createElement('p');
+      p.className = 'a-dazu';
+      p.textContent = '+ ' + A.dazu[i];
+      liste.appendChild(p);
+    }
+  }
+  var v = box.querySelector('video'), url = A.video || box.getAttribute('data-video');
+  box.className = 'angebot an';
+  // Wie auf 1 und 2: das Video erst ganz in den Speicher holen (am 20.12. blieb es aus dem Netz am Gerät schwarz).
+  function quelle(src) { v.setAttribute('src', src); try { v.load(); } catch (e) {} var p2 = v.play(); if (p2 && p2['catch']) p2['catch'](function () {}); }
+  function holen() {
+    if (!window.fetch || !window.URL || !URL.createObjectURL) { quelle(url); return; }
+    fetch(url).then(function (a) { if (!a.ok) throw new Error('HTTP ' + a.status); return a.blob(); })
+      .then(function (b) { quelle(URL.createObjectURL(b)); })
+      ['catch'](function () { quelle(url); setTimeout(holen, 60000); });
+  }
+  holen();
+  // Hängt das Video (kein Fortschritt seit 20 s), neu laden.
+  var letzte = -1, still = 0;
+  setInterval(function () {
+    if (v.currentTime !== letzte) { letzte = v.currentTime; still = 0; return; }
+    if (++still >= 20) { still = 0; try { v.load(); v.play(); } catch (e) {} }
+  }, 1000);
+})();
+</script><script>
+(function () {
+  var K = window.KONFIG || {}, url = K.takeover_messung || '', feld = K.takeover_messfeld || '';
+  if (!url || !feld) return;
+  var geladen = Date.now();
+  function melden() {
+    var vids = [].filter.call(document.querySelectorAll('video'), function (v) { return !v.paused && !v.ended; }).length;
+    var text = ['b=9', 'r=puls', 'start=' + Math.round(Date.now() / 1000),
+      'up=' + Math.round((Date.now() - geladen) / 60000), 'ans=' + (window.ZEIT || ''), 'vid=' + vids,
+      'sicht=' + (document.visibilityState || ''), 'h=' + location.host, 'ver=puls1'].join(';');
+    var daten = feld + '=' + encodeURIComponent(text);
+    try {
+      if (navigator.sendBeacon && navigator.sendBeacon(url, new Blob([daten], { type: 'application/x-www-form-urlencoded' }))) return;
+    } catch (e) {}
+    try {
+      var x = new XMLHttpRequest();
+      x.open('POST', url, true);
+      x.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+      x.send(daten);
+    } catch (e) {}
+  }
+  setTimeout(function () { melden(); setInterval(melden, 300000); }, 60000);
+})();
+</script><script>
+(function () {
+  var K = window.KONFIG || {}, url = K.takeover_messung || '', feld = K.takeover_messfeld || '';
+  if (!url || !feld) return;
+  var NR = '9', SCHLUESSEL = 'tb_flug_' + NR;
+  var tt = /[?&]flugtakt=(\d+)/.exec(location.search), TAKT = tt ? 1000 * tt[1] : 30000;
+  var ls = null, vorher = null;
+  try { ls = window.localStorage; ls.setItem('tb_flug_test', '1'); ls.removeItem('tb_flug_test'); } catch (e) { ls = null; }
+  try { vorher = ls ? JSON.parse(ls.getItem(SCHLUESSEL) || 'null') : null; } catch (e) { vorher = null; }
+  // Stand dieser Seite (Zeiten in ms nach der Server-Uhr): l geladen, t letzter Eintrag, ok letzte gute Prüfung,
+  // w Netz weg seit (0 = da), wn/wo/wg Prüfungen ohne Netz / davon offline / davon Google da,
+  // kurz einzelne Fehlschläge, d verdeckt seit, e ordentlich beendet um, q Zeilen, die noch raus müssen.
+  var z = { l: Date.now(), t: 0, ok: 0, w: 0, wn: 0, wo: 0, wg: 0, kurz: 0, d: 0, e: 0, q: (vorher && vorher.q) || [] };
+  var versatz = 0, versatzDa = false, letzter = 0;
+  function jetzt() { return Date.now() + versatz; }
+  function sek(ms) { return ms ? Math.round(ms / 1000) : ''; }
+  function sicht() { return document.visibilityState || ''; }
+  function speichern() { try { if (ls) ls.setItem(SCHLUESSEL, JSON.stringify(z)); } catch (e) {} }
+  function zeile(teile) {
+    z.q.push(['b=' + NR, 'r=flug'].concat(teile, ['h=' + location.host, 'ver=flug1']).join(';'));
+    if (z.q.length > 50) z.q.splice(0, z.q.length - 50);
+    speichern();
+  }
+  function senden() {
+    while (z.q.length) {
+      var daten = feld + '=' + encodeURIComponent(z.q[0]), weg = false;
+      try { weg = !!(navigator.sendBeacon && navigator.sendBeacon(url, new Blob([daten], { type: 'application/x-www-form-urlencoded' }))); } catch (e) {}
+      if (!weg) {
+        try {
+          var x = new XMLHttpRequest();
+          x.open('POST', url, true);
+          x.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+          x.send(daten);
+          weg = true;
+        } catch (e) {}
+      }
+      if (!weg) break;
+      z.q.shift();
+    }
+    speichern();
+  }
+  function pruefen(fertig) {
+    var x = new XMLHttpRequest(), t0 = Date.now(), da = false;
+    function ende(gut) {
+      if (da) return;
+      da = true;
+      if (gut) {
+        var s = Date.parse(x.getResponseHeader('Date') || '');
+        if (!isNaN(s)) {
+          var neu = s + 500 - (t0 + Date.now()) / 2;
+          if (!versatzDa || Math.abs(neu - versatz) > 2000) versatz = neu;
+          versatzDa = true;
+        }
+      }
+      fertig(gut);
+    }
+    x.onload = function () { ende(x.status > 0); };
+    x.onerror = x.ontimeout = x.onabort = function () { ende(false); };
+    try { x.open('HEAD', 'stand.txt?f=' + t0, true); x.timeout = 8000; x.send(); } catch (e) { ende(false); }
+    setTimeout(function () { ende(false); }, 9000);
+  }
+  function google(fertig) {
+    var da = false;
+    function ende(gut) { if (!da) { da = true; fertig(gut); } }
+    setTimeout(function () { ende(false); }, 8000);
+    if (!window.fetch) { ende(false); return; }
+    try {
+      fetch('https://www.google.com/generate_204?f=' + Date.now(), { mode: 'no-cors', cache: 'no-store' })
+        .then(function () { ende(true); }, function () { ende(false); });
+    } catch (e) { ende(false); }
+  }
+  function takt() {
+    var t = Date.now();
+    if (letzter && t - letzter > 4 * TAKT) {
+      zeile(['art=pause', 'von=' + sek(letzter + versatz), 'bis=' + sek(t + versatz),
+        'dauer=' + Math.round((t - letzter) / 1000), 'sicht=' + sicht()]);
+    }
+    letzter = t;
+    z.t = jetzt();
+    z.e = 0;
+    speichern();
+    if (document.querySelector('.takeover.warm, .takeover.an')) return;
+    pruefen(function (gut) {
+      if (gut) {
+        if (z.w && z.wn >= 2) {
+          var von = z.ok || z.w;
+          zeile(['art=netz', 'von=' + sek(von), 'bis=' + sek(jetzt()), 'dauer=' + Math.round((jetzt() - von) / 1000),
+            'n=' + z.wn, 'off=' + z.wo, 'g=' + z.wg, 'sicht=' + sicht()]);
+        } else if (z.w) {
+          z.kurz++;
+        }
+        z.w = 0; z.wn = 0; z.wo = 0; z.wg = 0;
+        z.ok = jetzt();
+        senden();
+      } else {
+        if (!z.w) z.w = jetzt();
+        z.wn++;
+        if (navigator.onLine === false) z.wo++;
+        speichern();
+        google(function (g) { if (g) { z.wg++; speichern(); } });
+      }
+    });
+  }
+  // Start melden (mit dem Stand der vorigen Seite). Der Versatz ist hier noch unbekannt, meist unter 2 s.
+  var start = ['art=start', 'geladen=' + sek(z.l), 'ls=' + (ls ? 1 : 0)];
+  if (vorher && vorher.t) {
+    start.push('vorher=' + sek(vorher.t), 'luecke=' + Math.round((z.l - vorher.t) / 1000), 'sauber=' + (vorher.e ? 1 : 0),
+      'netz=' + (vorher.w ? 'weg' : 'ok'), 'wseit=' + sek(vorher.w ? (vorher.ok || vorher.w) : 0), 'dseit=' + sek(vorher.d),
+      'lief=' + (vorher.l ? Math.round((vorher.t - vorher.l) / 60000) : ''), 'kurz=' + (vorher.kurz || 0));
+  } else {
+    start.push('vorher=');
+  }
+  start.push('sicht=' + sicht());
+  zeile(start);
+  document.addEventListener('visibilitychange', function () {
+    if (sicht() === 'hidden') {
+      if (!z.d) z.d = jetzt();
+    } else if (z.d) {
+      if (jetzt() - z.d > 2 * TAKT) zeile(['art=verdeckt', 'von=' + sek(z.d), 'bis=' + sek(jetzt()), 'dauer=' + Math.round((jetzt() - z.d) / 1000)]);
+      z.d = 0;
+    }
+    speichern();
+  });
+  window.addEventListener('pagehide', function () { z.e = jetzt(); z.t = jetzt(); speichern(); });
+  if (sicht() === 'hidden') z.d = jetzt();
+  speichern();
+  setTimeout(function () { takt(); setInterval(takt, TAKT); }, Math.min(20000, TAKT));
+})();
+</script>
+<script>(function () { var s = null; function p() { var x = new XMLHttpRequest(); x.onreadystatechange = function () {
+  if (x.readyState !== 4 || x.status !== 200) return; if (s && x.responseText !== s) location.reload(); s = x.responseText; };
+  try { x.open('GET', 'stand.txt?' + Date.now(), true); x.send(); } catch (e) {} } p(); setInterval(p, 300000); })();</script></body></html>
