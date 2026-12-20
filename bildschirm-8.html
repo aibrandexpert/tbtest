@@ -127,7 +127,11 @@ html.render .titel.frei{margin:0;padding:24px 60px 0;background:var(--bg)}
 .fuss .reihe>*+*{margin-left:24px}
 .punkt{display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--pruefen);margin-right:10px}
 </style><script src="konfig.js"></script></head>
-<body class="dunkel" style="background:#141413"><div class="angebot" data-nr="8" data-video="video/angebot-jayjay.mp4?v=9db8cc3b"><div class="a-video" style="background:url(video/angebot-jayjay.jpg) center/cover"><video muted playsinline autoplay loop preload="auto" poster="video/angebot-jayjay.jpg"></video></div><div class="a-oben"></div><div class="a-unten"></div><div class="a-rahmen"></div><div class="a-kopf"><img src="logo/tb_brioche.png" alt="Two Bro's"><h2 class="a-titel"></h2></div><div class="a-text"><h3 class="a-gericht"></h3><div class="a-dazu-liste"></div><p class="a-preis"></p></div></div><script>
+<body class="dunkel"><main class="screen" data-karte="Menüs" data-nur-gruppen="1">
+<header class="kopf"><img src="logo/tb_brioche.png" alt="Two Bro's"></header><h1 class="titel frei">Saucen</h1>
+<div class="inhalt"><div class="gruppen"><section class="gruppe" data-gruppe="Saucen"><div class="gkopf"><h2 class="gtitel">Saucen</h2></div><div class="eintraege"><div class="eintrag"><div class="zeile"><span class="name"><span class="z">Ketchup</span></span><span class="preise"><span class="preis">0,90</span></span></div></div><div class="eintrag"><div class="zeile"><span class="name"><span class="z">Mayonnaise</span></span><span class="preise"><span class="preis">0,90</span></span></div></div><div class="eintrag"><div class="zeile"><span class="name"><span class="z">Burger-Sauce</span></span><span class="preise"><span class="preis">0,90</span></span></div></div><div class="eintrag"><div class="zeile"><span class="name"><span class="z">Hot BBQ</span></span><span class="preise"><span class="preis">0,90</span></span></div></div><div class="eintrag"><div class="zeile"><span class="name"><span class="z">Knoblauch</span></span><span class="preise"><span class="preis">0,90</span></span></div></div><div class="eintrag"><div class="zeile"><span class="name"><span class="z">Sour Cream</span></span><span class="preise"><span class="preis">0,90</span></span></div></div><div class="eintrag"><div class="zeile"><span class="name"><span class="z">Curry-Mango</span></span><span class="preise"><span class="preis">1,20</span></span></div></div><div class="eintrag"><div class="zeile"><span class="name"><span class="z">Honig-Senf</span></span><span class="preise"><span class="preis">1,20</span></span></div></div><div class="eintrag"><div class="zeile"><span class="name"><span class="z">Tahini-Lemon</span></span><span class="preise"><span class="preis">1,20</span></span></div><div class="text"><span class="tag vegan">vegan</span></div></div><div class="eintrag"><div class="zeile"><span class="name"><span class="z">Soja-Joghurt</span></span><span class="preise"><span class="preis">1,20</span></span></div><div class="text"><span class="tag vegan">vegan</span></div></div><div class="eintrag"><div class="zeile"><span class="name"><span class="z">Avocado</span></span><span class="preise"><span class="preis">1,50</span></span></div></div><div class="eintrag"><div class="zeile"><span class="name"><span class="z">Cheese</span></span><span class="preise"><span class="preis">1,90</span></span></div></div></div></section></div><footer class="fuss"><div class="reihe"><span>Alle Preise in Euro</span></div></footer></div>
+
+</main><main class="screen zu" data-zeit="geschlossen" hidden><img src="logo/tb_brioche.png" alt="Two Bro's"><p class="vor">Für heute haben wir</p><h1>geschlossen</h1><p class="danke">Danke für deinen Besuch!</p><p class="wieder">Ab 10 Uhr sind wir wieder für dich da.</p></main><div class="angebot" data-nr="8" data-video="video/angebot-jayjay.mp4?v=9db8cc3b"><div class="a-video"><video muted playsinline preload="none"></video></div><div class="a-oben"></div><div class="a-unten"></div><div class="a-rahmen"></div><div class="a-kopf"><img src="logo/tb_brioche.png" alt="Two Bro's"><h2 class="a-titel"></h2></div><div class="a-text"><h3 class="a-gericht"></h3><div class="a-dazu-liste"></div><p class="a-preis"></p></div></div><script>
 (function () {
   var treffer = /[?&]drehen=([^&]*)/.exec(location.search), drehen = treffer ? decodeURIComponent(treffer[1]) : null;
   function einpassen() {
@@ -149,39 +153,263 @@ html.render .titel.frei{margin:0;padding:24px 60px 0;background:var(--bg)}
   setInterval(einpassen, 2000);
 })();
 </script><script>
-(function () {
-  var box = document.querySelector('.angebot'), A = (window.KONFIG || {}).angebot || {};
-  function text(sel, t) { var e = box.querySelector(sel); if (e && t) e.textContent = t; }
-  text('.a-titel', A.titel);
-  text('.a-gericht', A.gericht);
-  text('.a-preis', A.preis);
-  var liste = box.querySelector('.a-dazu-liste');
-  if (liste && A.dazu && A.dazu.length) {
-    liste.innerHTML = '';
-    for (var i = 0; i < A.dazu.length; i++) {
-      var p = document.createElement('p');
-      p.className = 'a-dazu';
-      p.textContent = '+ ' + A.dazu[i];
-      liste.appendChild(p);
+var K = window.KONFIG || {};
+var q = (function () {
+  var o = {}, teile = location.search.replace(/^\?/, '').split('&');
+  for (var i = 0; i < teile.length; i++) {
+    if (!teile[i]) continue;
+    var p = teile[i].split('=');
+    o[decodeURIComponent(p[0])] = decodeURIComponent((p[1] || '').replace(/\+/g, ' '));
+  }
+  return o;
+})();
+if (q.render) document.documentElement.className += ' render';
+var seiten = Array.prototype.slice.call(document.querySelectorAll('.screen'));
+function zwei(n) { return (n < 10 ? '0' : '') + n; }
+// 20.12.2026 (Firas: „mach es 100 mal besser“): Die Schrift wächst bis zum 1,5-Fachen, wenn Platz ist,
+// statt nur zu schrumpfen. So füllen dünne Karten (Salate, Menüs, Saucen) den Bildschirm mit großer Schrift.
+function passe(m) {
+  var z = m.querySelector('.inhalt'), s = 1.5;
+  if (!z) return;
+  m.hidden = false;
+  m.style.setProperty('--s', s);
+  while (z.scrollHeight > z.clientHeight + 1 && s > 0.6) { s -= 0.01; m.style.setProperty('--s', s); }
+  m.setAttribute('data-scale', s.toFixed(2));
+}
+// Ladenschluss: ab K.geschlossen_ab (je Wochentag) bis K.geschlossen_bis zeigt jede Seite „geschlossen“.
+// Zum Testen: ?uhr=21:05&tag=so (Uhrzeit und Wochentag vorgeben) oder ?zeit=geschlossen.
+var TAGE = ['so', 'mo', 'di', 'mi', 'do', 'fr', 'sa'];
+function geschlossen(jetzt, tag) {
+  var ab = K.geschlossen_ab;
+  if (!ab) return false;
+  var heute = typeof ab === 'string' ? ab : ab[TAGE[tag]];
+  return (!!heute && jetzt >= heute) || jetzt < (K.geschlossen_bis || '05:00');
+}
+if (K.wieder_ab) {
+  var w = document.querySelectorAll('.zu .wieder');
+  for (var j = 0; j < w.length; j++) w[j].textContent = 'Ab ' + K.wieder_ab + ' sind wir wieder für dich da.';
+}
+function zeige() {
+  var d = new Date(), jetzt = zwei(d.getHours()) + ':' + zwei(d.getMinutes()), tag = d.getDay();
+  if (q.uhr) jetzt = q.uhr;
+  if (q.tag && TAGE.indexOf(q.tag) >= 0) tag = TAGE.indexOf(q.tag);
+  var zeit = q.zeit || (geschlossen(jetzt, tag) ? 'geschlossen'
+                        : jetzt < (K.fruehstueck_bis || '12:00') ? 'morgens' : 'mittag');
+  window.ZEIT = zeit;
+  // Läuft gerade der Burger über zwei Bildschirme oder das Angebot des Monats, bleibt das Karten-Video aus
+  // (nur ein Video zur Zeit).
+  var takeover = !!document.querySelector('.takeover.an, .angebot.an');
+  for (var i = 0; i < seiten.length; i++) {
+    var m = seiten[i], mz = m.getAttribute('data-zeit'), v = m.querySelector('video');
+    var an = zeit === 'geschlossen' ? mz === 'geschlossen' : mz !== 'geschlossen' && (!mz || mz === zeit);
+    m.hidden = !an;
+    if (v) {
+      if (an && !takeover) { var p = v.play(); if (p && p['catch']) p['catch'](function () {}); }
+      else v.pause();
     }
   }
-  var v = box.querySelector('video'), url = A.video || box.getAttribute('data-video');
-  box.className = 'angebot an';
-  // Wie auf 1 und 2: das Video erst ganz in den Speicher holen (am 20.12. blieb es aus dem Netz am Gerät schwarz).
-  function quelle(src) { v.setAttribute('src', src); try { v.load(); } catch (e) {} var p2 = v.play(); if (p2 && p2['catch']) p2['catch'](function () {}); }
-  function holen() {
-    if (!window.fetch || !window.URL || !URL.createObjectURL) { quelle(url); return; }
-    fetch(url).then(function (a) { if (!a.ok) throw new Error('HTTP ' + a.status); return a.blob(); })
-      .then(function (b) { quelle(URL.createObjectURL(b)); })
-      ['catch'](function () { quelle(url); setTimeout(holen, 60000); });
+}
+var gestartet = false;
+function start() {
+  if (gestartet) return;
+  gestartet = true;
+  for (var i = 0; i < seiten.length; i++) passe(seiten[i]);
+  zeige();
+  setInterval(zeige, 30000);
+}
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(start);
+else window.addEventListener('load', start);
+// Liegt eine neue Fassung auf dem Server, lädt sich die Seite selbst neu.
+var stand = null;
+function pruefe() {
+  var x = new XMLHttpRequest();
+  x.onreadystatechange = function () {
+    if (x.readyState !== 4 || x.status !== 200) return;
+    var t = x.responseText;
+    if (stand && t !== stand) location.reload();
+    stand = t;
+  };
+  try { x.open('GET', 'stand.txt?' + new Date().getTime(), true); x.send(); } catch (e) {}
+}
+pruefe();
+setInterval(pruefe, 300000);
+</script><script>
+(function () {
+  var K = window.KONFIG || {};
+  if (!K.tabelle) return;
+  var SPEICHER = 'tb-tabelle', zuletzt = null, MINUS = '−';
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
-  holen();
-  // Hängt das Video (kein Fortschritt seit 20 s), neu laden.
-  var letzte = -1, still = 0;
-  setInterval(function () {
-    if (v.currentTime !== letzte) { letzte = v.currentTime; still = 0; return; }
-    if (++still >= 20) { still = 0; try { v.load(); v.play(); } catch (e) {} }
-  }, 1000);
+  function zeilenText(t) {
+    var teile = t.split(', '), aus = [];
+    for (var i = 0; i < teile.length; i++) aus.push('<span class="z">' + esc(teile[i]) + '</span>');
+    return aus.join(', ');
+  }
+  // Kennzeichen „sorten“: Beschreibung als farbige Sorten-Chips. Muss zu kennung()/sorten_html() in bauen.py passen.
+  function kennung(t) {
+    return t.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
+      .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  }
+  function sortenHtml(text) {
+    var teile = text.split(/[,;]/), h = '';
+    for (var i = 0; i < teile.length; i++) {
+      var t = teile[i].replace(/^\s+|\s+$/g, '');
+      if (t) h += '<span class="sorte s-' + kennung(t) + '">' + esc(t) + '</span>';
+    }
+    return '<div class="sorten">' + h + '</div>';
+  }
+  function csv(text) {
+    var zeilen = [], zeile = [], feld = '', inQ = false, i, c;
+    text = text.replace(/^﻿/, '');
+    for (i = 0; i < text.length; i++) {
+      c = text.charAt(i);
+      if (inQ) {
+        if (c === '"') { if (text.charAt(i + 1) === '"') { feld += '"'; i++; } else inQ = false; }
+        else feld += c;
+      } else if (c === '"') inQ = true;
+      else if (c === ',') { zeile.push(feld); feld = ''; }
+      else if (c === '\n' || c === '\r') {
+        if (c === '\r' && text.charAt(i + 1) === '\n') i++;
+        zeile.push(feld); zeilen.push(zeile); zeile = []; feld = '';
+      } else feld += c;
+    }
+    if (feld !== '' || zeile.length) { zeile.push(feld); zeilen.push(zeile); }
+    return zeilen;
+  }
+  function wert(z, i) { return i === undefined ? '' : String(z[i] || '').replace(/^\s+|\s+$/g, ''); }
+  // 4,50 · 4.5 · 4 · +1,00 · ab 0,90 · je -1,00 · mit € — wird geschrieben wie auf den Karten. null = ungültig.
+  function preis(roh) {
+    var s = String(roh || '').replace(/€/g, '').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+    if (!s) return {text: '', breit: false};
+    var m = /^(\+|ab\s*|je\s*)?([-−]\s*)?(\d+)(?:[.,](\d{1,2}))?$/i.exec(s);
+    if (!m) return null;
+    var vor = !m[1] ? '' : m[1].charAt(0) === '+' ? '+' : m[1].replace(/\s+/g, '').toLowerCase() + ' ';
+    var cent = m[4] ? (m[4].length === 1 ? m[4] + '0' : m[4]) : '00';
+    return {text: vor + (m[2] ? MINUS : '') + parseInt(m[3], 10) + ',' + cent, breit: !!(vor || m[2])};
+  }
+  function spalten(kopf) {
+    var s = {}, k;
+    for (var i = 0; i < kopf.length; i++) {
+      k = kopf[i].toLowerCase().replace(/\s+/g, '').replace('ü', 'ue').replace('ß', 'ss');
+      if (k === 'karte') s.karte = i; else if (k === 'gruppe') s.gruppe = i; else if (k === 'name') s.name = i;
+      else if (k === 'preis') s.preis = i; else if (k === 'preisgross' || k === 'preis2') s.preis2 = i;
+      else if (k === 'beschreibung') s.text = i; else if (k === 'kennzeichen') s.tags = i;
+      else if (k === 'pruefen') s.pruefen = i; else if (k === 'zeigen') s.zeigen = i;
+    }
+    return s;
+  }
+  function eintragHtml(e) {
+    var preise = '', unten = '', i;
+    for (i = 0; i < e.preise.length; i++) {
+      var p = e.preise[i];
+      preise += '<span class="preis' + (p.breit ? ' breit' : '') + (e.pruefen && p.text ? ' pruefen' : '') + '">' +
+        esc(p.text) + '</span>';
+    }
+    var sorten = false;
+    for (i = 0; i < e.tags.length; i++) {
+      if (e.tags[i] === 'sorten') { sorten = true; continue; }
+      unten += '<span class="tag ' + e.tags[i] + '">' + e.tags[i] + '</span>';
+    }
+    if (e.text) unten += sorten ? sortenHtml(e.text) : zeilenText(e.text);
+    return '<div class="eintrag"><div class="zeile"><span class="name">' + zeilenText(e.name) + '</span>' +
+      '<span class="preise">' + preise + '</span></div>' + (unten ? '<div class="text">' + unten + '</div>' : '') + '</div>';
+  }
+  function fuellen(m, liste) {
+    var gruppen = {}, reihe = [], i, g, html, kurz = parseInt(m.getAttribute('data-kurz') || '0', 10);
+    if (kurz > 0) {
+      for (i = 0; i < liste.length; i++) {
+        if (liste[i].text && liste[i].tags.indexOf('sorten') < 0) liste[i].text = liste[i].text.split(', ').slice(0, kurz).join(', ');
+      }
+    }
+    for (i = 0; i < liste.length; i++) {
+      g = liste[i].gruppe;
+      if (!gruppen.hasOwnProperty(g)) { gruppen[g] = []; reihe.push(g); }
+      gruppen[g].push(liste[i]);
+    }
+    var sektionen = m.querySelectorAll('section.gruppe[data-gruppe]'), da = {};
+    for (i = 0; i < sektionen.length; i++) {
+      g = sektionen[i].getAttribute('data-gruppe');
+      da[g] = true;
+      if (!gruppen.hasOwnProperty(g)) { sektionen[i].style.display = 'none'; continue; }
+      html = '';
+      for (var a = 0; a < gruppen[g].length; a++) html += eintragHtml(gruppen[g][a]);
+      sektionen[i].querySelector('.eintraege').innerHTML = html;
+      sektionen[i].style.display = '';
+    }
+    for (i = 0; i < reihe.length; i++) {
+      g = reihe[i];
+      if (da[g] || m.getAttribute('data-nur-gruppen')) continue;
+      var neu = document.createElement('section');
+      neu.className = 'gruppe';
+      neu.setAttribute('data-gruppe', g);
+      html = '';
+      for (var b = 0; b < gruppen[g].length; b++) html += eintragHtml(gruppen[g][b]);
+      neu.innerHTML = (g ? '<div class="gkopf"><h2 class="gtitel">' + esc(g) + '</h2></div>' : '') +
+        '<div class="eintraege">' + html + '</div>';
+      var sp = m.querySelectorAll('.gruppen .spalte');
+      (sp.length ? sp[sp.length - 1] : m.querySelector('.gruppen')).appendChild(neu);
+    }
+    var mitPunkt = !!m.querySelector('.preis.pruefen'), punkte = m.querySelectorAll('.fuss .punkt');
+    for (i = 0; i < punkte.length; i++) punkte[i].parentNode.style.display = mitPunkt ? '' : 'none';
+  }
+  // Gibt true zurück, wenn die Tabelle lesbar ist. Karten mit einem Fehler bleiben unverändert.
+  function anwenden(text) {
+    var z = csv(text);
+    if (z.length < 2) return false;
+    var s = spalten(z[0]);
+    if (s.karte === undefined || s.name === undefined || s.preis === undefined) return false;
+    var karten = {}, kaputt = {}, i;
+    for (i = 1; i < z.length; i++) {
+      var karte = wert(z[i], s.karte), name = wert(z[i], s.name);
+      if (!karte && !name) continue;
+      if (/^(nein|n|no|false|falsch|0|aus)$/i.test(wert(z[i], s.zeigen))) continue;
+      var p1 = preis(wert(z[i], s.preis)), p2 = preis(wert(z[i], s.preis2));
+      if (!name || !p1 || !p2) { kaputt[karte] = true; continue; }
+      var tags = [], roh = wert(z[i], s.tags).toLowerCase().split(/[,;\s]+/);
+      for (var t = 0; t < roh.length; t++) if (/^(vegan|veggie|neu|sorten)$/.test(roh[t])) tags.push(roh[t]);
+      (karten[karte] = karten[karte] || []).push({gruppe: wert(z[i], s.gruppe), name: name, text: wert(z[i], s.text),
+        preise: p2.text ? [p1, p2] : p1.text ? [p1] : [], tags: tags, pruefen: !!wert(z[i], s.pruefen)});
+    }
+    var screens = document.querySelectorAll('main.screen[data-karte]'), geaendert = false;
+    for (i = 0; i < screens.length; i++) {
+      var k = screens[i].getAttribute('data-karte');
+      if (!karten[k] || kaputt[k]) continue;
+      fuellen(screens[i], karten[k]);
+      geaendert = true;
+    }
+    if (geaendert) {
+      for (i = 0; i < screens.length; i++) {
+        screens[i].style.setProperty('--s', 1);
+        if (typeof passe === 'function') passe(screens[i]);
+      }
+      if (typeof zeige === 'function') zeige();
+    }
+    return true;
+  }
+  function laden() {
+    var x = new XMLHttpRequest();
+    x.onreadystatechange = function () {
+      if (x.readyState !== 4 || x.status !== 200 || !x.responseText || x.responseText === zuletzt) return;
+      if (anwenden(x.responseText)) {
+        zuletzt = x.responseText;
+        try { localStorage.setItem(SPEICHER, zuletzt); } catch (e) {}
+      }
+    };
+    try {
+      x.open('GET', K.tabelle + (K.tabelle.indexOf('?') < 0 ? '?' : '&') + 't=' + new Date().getTime(), true);
+      x.send();
+    } catch (e) {}
+  }
+  function start() {
+    var alt = null;
+    try { alt = localStorage.getItem(SPEICHER); } catch (e) {}
+    if (alt && anwenden(alt)) zuletzt = alt;
+    laden();
+    setInterval(laden, 120000);
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(start);
+  else window.addEventListener('load', start);
 })();
 </script><script>
 (function () {
@@ -205,6 +433,102 @@ html.render .titel.frei{margin:0;padding:24px 60px 0;background:var(--bg)}
     } catch (e) {}
   }
   setTimeout(function () { melden(); setInterval(melden, 300000); }, 60000);
+})();
+</script><script>
+(function () {
+  var box = document.querySelector('.angebot');
+  if (!box) return;
+  var K = window.KONFIG || {}, A = K.angebot || {}, nr = box.getAttribute('data-nr');
+  var test = /[?&]angebot=jetzt/.test(location.search);
+  if (/[?&]ebene=1/.test(location.search)) document.documentElement.className += ' ebene';
+  if (!test && !(A.alle > 0 && (A.bildschirme || []).indexOf(nr) >= 0)) return;
+  function text(sel, t) { var e = box.querySelector(sel); if (e && t) e.textContent = t; }
+  text('.a-titel', A.titel);
+  text('.a-gericht', A.gericht);
+  text('.a-preis', A.preis);
+  var liste = box.querySelector('.a-dazu-liste');
+  if (liste && A.dazu && A.dazu.length) {
+    liste.innerHTML = '';
+    for (var i = 0; i < A.dazu.length; i++) {
+      var p = document.createElement('p');
+      p.className = 'a-dazu';
+      p.textContent = '+ ' + A.dazu[i];
+      liste.appendChild(p);
+    }
+  }
+  var v = box.querySelector('video'), url = A.video || box.getAttribute('data-video'), bereit = false, uhr = null, halt = null;
+  var wache = null;
+  var uhrTest = (/[?&]uhr=([0-9:]+)/.exec(location.search) || [])[1];
+  function zwei(n) { return (n < 10 ? '0' : '') + n; }
+  function erlaubt() {
+    if (window.ZEIT === 'geschlossen') return false;
+    var d = new Date(), j = uhrTest || (zwei(d.getHours()) + ':' + zwei(d.getMinutes()));
+    return j >= (A.ab || '00:00') && j < (A.bis || '24:00');
+  }
+  function quelle(src) {
+    if (/ an/.test(box.className)) return;
+    v.setAttribute('preload', 'auto');
+    v.setAttribute('src', src);
+    try { v.load(); } catch (e) {}
+    bereit = true;
+  }
+  function holen() {
+    if (!url) return;
+    if (!window.fetch || !window.URL || !URL.createObjectURL) { quelle(url); return; }
+    fetch(url).then(function (a) { if (!a.ok) throw new Error('HTTP ' + a.status); return a.blob(); })
+      .then(function (b) { quelle(URL.createObjectURL(b)); })
+      ['catch'](function () { if (!bereit) quelle(url); setTimeout(holen, 60000); });
+  }
+  // Reihum (Firas 16.11.2026: „Ja, reihum 1 bis 4“): Mit `reihum: true` zeigt in jedem Takt nur EIN Bildschirm der
+  // Liste das Angebot, der Reihe nach (Takt k gehört zu bildschirme[k % Anzahl]). Ohne `reihum` zeigen es alle
+  // Bildschirme der Liste gleichzeitig. `data-naechstes` am Kasten nennt den nächsten eigenen Termin (zum Prüfen).
+  function naechster() {
+    clearTimeout(uhr);
+    var liste = A.bildschirme || [], i = liste.indexOf(nr), n = liste.length;
+    var alle = A.alle * 1000, vers = (A.versatz || 0) * 1000, t = Date.now();
+    if (!(alle > 0) || i < 0) return;
+    var k = Math.floor((t - vers) / alle) + 1;
+    if (A.reihum) while (((k % n) + n) % n !== i) k++;
+    box.setAttribute('data-naechstes', new Date(k * alle + vers).toString());
+    uhr = setTimeout(zeigen, k * alle + vers - t);
+  }
+  function weiter() {
+    if (typeof zeige === 'function') zeige();
+  }
+  function zeigen(sofort) {
+    if (!bereit || (sofort !== true && !erlaubt())) { naechster(); return; }
+    try { v.currentTime = 0; } catch (e) {}
+    box.className = 'angebot an';
+    weiter();
+    var p = v.play();
+    if (p && p['catch']) p['catch'](function () { ende(); });
+    clearTimeout(halt);
+    // Sicherung, falls „ended“ nie kommt: Ende, wenn das Video 10 s lang nicht weiterläuft (ein langsamer Start
+    // zählt nicht, am 16.11. im Test hing der Browser einmal am Anfang), spätestens nach doppelter Länge plus 30 s.
+    var letzte = -1, still = 0;
+    clearInterval(wache);
+    wache = setInterval(function () {
+      if (v.currentTime !== letzte) { letzte = v.currentTime; still = 0; return; }
+      if (++still >= 10) ende();
+    }, 1000);
+    halt = setTimeout(ende, ((isFinite(v.duration) && v.duration > 0 ? v.duration : 60) * 2 + 30) * 1000);
+  }
+  function ende() {
+    clearInterval(wache);
+    clearTimeout(halt);
+    halt = setTimeout(function () {
+      box.className = 'angebot';
+      setTimeout(function () { v.pause(); weiter(); }, 900);
+      naechster();
+    }, (A.halten === undefined ? 2 : A.halten) * 1000);
+  }
+  v.addEventListener('ended', ende);
+  holen();
+  if (test) {
+    var warten = setInterval(function () { if (bereit) { clearInterval(warten); setTimeout(function () { zeigen(true); }, 1500); } }, 300);
+    return;
+  }
+  naechster();
 })();
 </script><script>
 (function () {
@@ -334,7 +658,4 @@ html.render .titel.frei{margin:0;padding:24px 60px 0;background:var(--bg)}
   speichern();
   setTimeout(function () { takt(); setInterval(takt, TAKT); }, Math.min(20000, TAKT));
 })();
-</script>
-<script>(function () { var s = null; function p() { var x = new XMLHttpRequest(); x.onreadystatechange = function () {
-  if (x.readyState !== 4 || x.status !== 200) return; if (s && x.responseText !== s) location.reload(); s = x.responseText; };
-  try { x.open('GET', 'stand.txt?' + Date.now(), true); x.send(); } catch (e) {} } p(); setInterval(p, 300000); })();</script></body></html>
+</script></body></html>

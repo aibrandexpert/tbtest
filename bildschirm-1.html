@@ -166,10 +166,13 @@ var q = (function () {
 if (q.render) document.documentElement.className += ' render';
 var seiten = Array.prototype.slice.call(document.querySelectorAll('.screen'));
 function zwei(n) { return (n < 10 ? '0' : '') + n; }
+// 20.12.2026 (Firas: „mach es 100 mal besser“): Die Schrift wächst bis zum 1,5-Fachen, wenn Platz ist,
+// statt nur zu schrumpfen. So füllen dünne Karten (Salate, Menüs, Saucen) den Bildschirm mit großer Schrift.
 function passe(m) {
-  var z = m.querySelector('.inhalt'), s = 1;
+  var z = m.querySelector('.inhalt'), s = 1.5;
   if (!z) return;
   m.hidden = false;
+  m.style.setProperty('--s', s);
   while (z.scrollHeight > z.clientHeight + 1 && s > 0.6) { s -= 0.01; m.style.setProperty('--s', s); }
   m.setAttribute('data-scale', s.toFixed(2));
 }
@@ -313,7 +316,12 @@ setInterval(pruefe, 300000);
       '<span class="preise">' + preise + '</span></div>' + (unten ? '<div class="text">' + unten + '</div>' : '') + '</div>';
   }
   function fuellen(m, liste) {
-    var gruppen = {}, reihe = [], i, g, html;
+    var gruppen = {}, reihe = [], i, g, html, kurz = parseInt(m.getAttribute('data-kurz') || '0', 10);
+    if (kurz > 0) {
+      for (i = 0; i < liste.length; i++) {
+        if (liste[i].text && liste[i].tags.indexOf('sorten') < 0) liste[i].text = liste[i].text.split(', ').slice(0, kurz).join(', ');
+      }
+    }
     for (i = 0; i < liste.length; i++) {
       g = liste[i].gruppe;
       if (!gruppen.hasOwnProperty(g)) { gruppen[g] = []; reihe.push(g); }
@@ -331,7 +339,7 @@ setInterval(pruefe, 300000);
     }
     for (i = 0; i < reihe.length; i++) {
       g = reihe[i];
-      if (da[g]) continue;
+      if (da[g] || m.getAttribute('data-nur-gruppen')) continue;
       var neu = document.createElement('section');
       neu.className = 'gruppe';
       neu.setAttribute('data-gruppe', g);
