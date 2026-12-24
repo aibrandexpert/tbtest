@@ -153,6 +153,24 @@ html.render .titel.frei{margin:0;padding:24px 60px 0;background:var(--bg)}
   setInterval(einpassen, 2000);
 })();
 </script><script>
+window.FERIEN = function () {
+  var F = (window.KONFIG || {}).ferien, d = new Date();
+  if (!F || !F.von || !F.bis) return false;
+  function z(n) { return (n < 10 ? '0' : '') + n; }
+  var h = (/[?&]datum=([0-9-]+)/.exec(location.search) || [])[1]
+          || d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate());
+  return h >= F.von && h <= F.bis;
+};
+// Text der Geschlossen-Ansicht: in den Ferien F.text, sonst der normale Satz vom Ladenschluss.
+window.FERIEN_TEXT = function (an) {
+  var vor = document.querySelectorAll('.zu .vor'), w = document.querySelectorAll('.zu .wieder'), i;
+  for (i = 0; i < vor.length; i++) {
+    if (!vor[i].getAttribute('data-normal')) vor[i].setAttribute('data-normal', vor[i].textContent);
+    vor[i].textContent = an ? window.KONFIG.ferien.text : vor[i].getAttribute('data-normal');
+  }
+  for (i = 0; i < w.length; i++) w[i].style.visibility = an ? 'hidden' : '';
+};
+</script><script>
 var K = window.KONFIG || {};
 var q = (function () {
   var o = {}, teile = location.search.replace(/^\?/, '').split('&');
@@ -193,7 +211,9 @@ function zeige() {
   var d = new Date(), jetzt = zwei(d.getHours()) + ':' + zwei(d.getMinutes()), tag = d.getDay();
   if (q.uhr) jetzt = q.uhr;
   if (q.tag && TAGE.indexOf(q.tag) >= 0) tag = TAGE.indexOf(q.tag);
-  var zeit = q.zeit || (geschlossen(jetzt, tag) ? 'geschlossen'
+  var ferien = window.FERIEN();
+  window.FERIEN_TEXT(ferien);
+  var zeit = q.zeit || (ferien || geschlossen(jetzt, tag) ? 'geschlossen'
                         : jetzt < (K.fruehstueck_bis || '12:00') ? 'morgens' : 'mittag');
   window.ZEIT = zeit;
   // Läuft gerade der Burger über zwei Bildschirme oder das Angebot des Monats, bleibt das Karten-Video aus

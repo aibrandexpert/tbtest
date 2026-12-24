@@ -127,7 +127,7 @@ html.render .titel.frei{margin:0;padding:24px 60px 0;background:var(--bg)}
 .fuss .reihe>*+*{margin-left:24px}
 .punkt{display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--pruefen);margin-right:10px}
 </style><script src="konfig.js"></script></head>
-<body class="dunkel" style="background:#141413"><div class="angebot" data-nr="9" data-video="video/angebot-jayjay.mp4?v=9db8cc3b"><div class="a-video" style="background:url(video/angebot-jayjay.jpg) center/cover"><video muted playsinline autoplay loop preload="auto" poster="video/angebot-jayjay.jpg"></video></div><div class="a-oben"></div><div class="a-unten"></div><div class="a-rahmen"></div><div class="a-kopf"><img src="logo/tb_brioche.png" alt="Two Bro's"><h2 class="a-titel"></h2></div><div class="a-text"><h3 class="a-gericht"></h3><div class="a-dazu-liste"></div><p class="a-preis"></p></div></div><script>
+<body class="dunkel" style="background:#141413"><main class="screen zu" data-zeit="geschlossen" hidden><img src="logo/tb_brioche.png" alt="Two Bro's"><p class="vor">Für heute haben wir</p><h1>geschlossen</h1><p class="danke">Danke für deinen Besuch!</p><p class="wieder">Ab 10 Uhr sind wir wieder für dich da.</p></main><div class="angebot" data-nr="9" data-video="video/angebot-jayjay.mp4?v=9db8cc3b"><div class="a-video" style="background:url(video/angebot-jayjay.jpg) center/cover"><video muted playsinline autoplay loop preload="auto" poster="video/angebot-jayjay.jpg"></video></div><div class="a-oben"></div><div class="a-unten"></div><div class="a-rahmen"></div><div class="a-kopf"><img src="logo/tb_brioche.png" alt="Two Bro's"><h2 class="a-titel"></h2></div><div class="a-text"><h3 class="a-gericht"></h3><div class="a-dazu-liste"></div><p class="a-preis"></p></div></div><script>
 (function () {
   var treffer = /[?&]drehen=([^&]*)/.exec(location.search), drehen = treffer ? decodeURIComponent(treffer[1]) : null;
   function einpassen() {
@@ -149,8 +149,35 @@ html.render .titel.frei{margin:0;padding:24px 60px 0;background:var(--bg)}
   setInterval(einpassen, 2000);
 })();
 </script><script>
+window.FERIEN = function () {
+  var F = (window.KONFIG || {}).ferien, d = new Date();
+  if (!F || !F.von || !F.bis) return false;
+  function z(n) { return (n < 10 ? '0' : '') + n; }
+  var h = (/[?&]datum=([0-9-]+)/.exec(location.search) || [])[1]
+          || d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate());
+  return h >= F.von && h <= F.bis;
+};
+// Text der Geschlossen-Ansicht: in den Ferien F.text, sonst der normale Satz vom Ladenschluss.
+window.FERIEN_TEXT = function (an) {
+  var vor = document.querySelectorAll('.zu .vor'), w = document.querySelectorAll('.zu .wieder'), i;
+  for (i = 0; i < vor.length; i++) {
+    if (!vor[i].getAttribute('data-normal')) vor[i].setAttribute('data-normal', vor[i].textContent);
+    vor[i].textContent = an ? window.KONFIG.ferien.text : vor[i].getAttribute('data-normal');
+  }
+  for (i = 0; i < w.length; i++) w[i].style.visibility = an ? 'hidden' : '';
+};
+</script><script>
 (function () {
   var box = document.querySelector('.angebot'), A = (window.KONFIG || {}).angebot || {};
+  // Betriebsferien: statt des Angebots die Geschlossen-Ansicht. Beginnen oder enden sie, lädt die Seite neu.
+  var ferien = window.FERIEN();
+  setInterval(function () { if (window.FERIEN() !== ferien) location.reload(); }, 60000);
+  if (ferien) {
+    window.ZEIT = 'geschlossen';
+    window.FERIEN_TEXT(true);
+    document.querySelector('.zu').hidden = false;
+    return;
+  }
   function text(sel, t) { var e = box.querySelector(sel); if (e && t) e.textContent = t; }
   text('.a-titel', A.titel);
   text('.a-gericht', A.gericht);

@@ -10,6 +10,10 @@ window.KONFIG = {
   geschlossen_ab: { "so": "21:00", "mo": "21:00", "di": "21:00", "mi": "21:00", "do": "21:00", "fr": "22:00", "sa": "22:00" },
   geschlossen_bis: "05:00",
   wieder_ab: "10 Uhr",
+  // Betriebsferien (Hasan per Sprachnachricht, 23.12.2026: „wir haben bis zum 2.1. geschlossen“). Vom Tag `von` bis
+  // einschließlich `bis` steht auf allen Bildschirmen den ganzen Tag „geschlossen“, danach kommt die Karte zurück.
+  // Früher öffnen: `bis` ändern oder die Zeile löschen, dann stand.txt erneuern.
+  ferien: { von: "2026-12-24", bis: "2027-01-02", text: "Wir haben bis zum 2. Januar" },
   // Burger über zwei Bildschirme (Firas 15.11.2026): alle so viele Sekunden, abwechselnd 5+6 und 6+7. 0 = aus.
   takeover_alle: 120,
   // Feinkorrektur je Bildschirm in Millisekunden (Firas 15.11.2026): positiv = dieser Bildschirm zeigt den Burger
